@@ -1,0 +1,62 @@
+@import "tailwindcss";
+@import "./theme.css";
+@import "./animations.css";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  img,
+  svg,
+  video {
+    max-width: 100%;
+  }
+
+  body {
+    font-family: var(--mv-font-sans);
+    font-size: var(--mv-text-base);
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+    line-height: var(--mv-leading-normal);
+    background: var(--mv-color-bg);
+    color: var(--mv-color-text);
+    transition: background-color var(--mv-duration-base) var(--mv-easing-standard);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--mv-color-focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Unlayered so heading weight (700) wins over the 500 emphasis weight on utilities. */
+*, *::before, *::after { letter-spacing: 0; }
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--mv-font-heading);
+  font-weight: var(--mv-weight-heading);
+  line-height: var(--mv-leading-tight);
+  letter-spacing: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

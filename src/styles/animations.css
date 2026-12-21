@@ -1,0 +1,93 @@
+@keyframes mv-dash {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes mv-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
+
+.mv-dash {
+  animation: mv-dash 14s linear infinite;
+}
+
+.mv-pulse {
+  animation: mv-pulse 2.6s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* ---------- Home page motion + hover system ---------- */
+@keyframes mv-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes mv-orbit { to { transform: rotate(360deg); } }
+@keyframes mv-marquee { to { transform: translateX(-50%); } }
+@keyframes mv-blob { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(30px,-24px) scale(1.12); } }
+@keyframes mv-slide-left { from { opacity: 0; transform: translateX(-48px); } to { opacity: 1; transform: none; } }
+@keyframes mv-slide-right { from { opacity: 0; transform: translateX(48px); } to { opacity: 1; transform: none; } }
+@keyframes mv-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+.mv-float { animation: mv-float 5s ease-in-out infinite; }
+.mv-float-slow { animation: mv-float 7s ease-in-out infinite; animation-delay: -2s; }
+.mv-orbit { animation: mv-orbit 40s linear infinite; }
+.mv-orbit-rev { animation: mv-orbit 40s linear infinite reverse; }
+.mv-marquee-track { display: flex; width: max-content; animation: mv-marquee 32s linear infinite; }
+.mv-marquee:hover .mv-marquee-track { animation-play-state: paused; }
+.mv-marquee-track.mv-rev { animation-direction: reverse; }
+.mv-blob { animation: mv-blob 14s ease-in-out infinite; }
+.mv-grow { transform-origin: bottom; animation: mv-grow 0.9s cubic-bezier(0.2,0.8,0.2,1) both; }
+
+/* Lift card: rises, deepens its drop shadow, sweeps a shine and slides an accent bar in. */
+.mv-lift {
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--mv-shadow-sm, 0 1px 3px rgba(16,24,40,.08));
+  transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease, border-color .35s ease;
+}
+.mv-lift::before {
+  content: ""; position: absolute; left: 0; top: 0; height: 3px; width: 100%;
+  background: linear-gradient(90deg, var(--mv-color-action), transparent);
+  transform: translateX(-101%); transition: transform .5s ease;
+}
+.mv-lift::after {
+  content: ""; position: absolute; top: 0; left: -80%; width: 50%; height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent);
+  transform: skewX(-18deg); transition: left .7s ease; pointer-events: none;
+}
+.mv-lift:hover {
+  transform: translateY(-8px);
+  border-color: var(--mv-color-action);
+  box-shadow: 0 22px 40px -16px color-mix(in srgb, var(--mv-color-action) 38%, transparent),
+              0 8px 16px -8px rgba(16,24,40,.12);
+}
+.mv-lift:hover::before { transform: translateX(0); }
+.mv-lift:hover::after { left: 130%; }
+.mv-lift .mv-lift-icon { transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+.mv-lift:hover .mv-lift-icon { transform: scale(1.12) rotate(-6deg); }
+
+.mv-glow-btn { transition: transform .25s ease, filter .25s ease; }
+.mv-glow-btn:hover { transform: translateY(-2px); }
+
+/* primary CTA: gradient fill, no drop shadow */
+.mv-btn-grad { background-image: linear-gradient(135deg, #ef4444 0%, #e53535 45%, #dc2626 100%); box-shadow: none; }
+.mv-btn-grad:hover { filter: brightness(1.06); box-shadow: none; }
+
+.mv-chip { transition: transform .25s ease, box-shadow .25s ease; }
+.mv-chip:hover { transform: translateY(-2px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .mv-float, .mv-float-slow, .mv-orbit, .mv-orbit-rev, .mv-marquee-track, .mv-blob, .mv-grow { animation: none !important; }
+}
+
+@keyframes mv-ring { from { stroke-dasharray: 0 100; } to { stroke-dasharray: 52 100; } }
+@keyframes mv-bar-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.mv-ring { animation: mv-ring 1.2s ease-out both; }
+.mv-bar-x { transform-origin: left; animation: mv-bar-x .8s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .mv-ring, .mv-bar-x { animation: none !important; } }

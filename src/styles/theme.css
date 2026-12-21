@@ -1,0 +1,122 @@
+/* Mavera design tokens. Source of truth: Mavera_Design_System.md */
+:root {
+  --mv-brand-50: #fef2f2; --mv-brand-100: #fde4e4; --mv-brand-200: #fbcbcb; --mv-brand-300: #f59a9a; --mv-brand-400: #ee6a6a;
+  --mv-brand-500: #e64343; --mv-brand-600: #dc2626; --mv-brand-700: #b91c1c; --mv-brand-800: #991b1b; --mv-brand-900: #7f1d1d;
+  --mv-gradient-brand: linear-gradient(135deg, #dc2626 0%, #b91c1c 55%, #991b1b 100%);
+
+  --mv-color-bg: #ffffff; --mv-color-surface: #ffffff; --mv-color-surface-2: #f6f7fa;
+  --mv-color-surface-hover: #fcefef; --mv-color-surface-pressed: #e3e7ee; --mv-color-surface-sunken: #f5f6f8;
+  --mv-color-border: #dde1e8; --mv-color-border-strong: #b9bfca; --mv-color-border-control: #71819a; --mv-color-divider: #e6e9ef;
+  --mv-color-text: #182230; --mv-color-text-muted: #475467; --mv-color-text-faint: #596579; --mv-color-text-disabled: #7c8798;
+
+  --mv-color-primary: #c81e1e;
+  --mv-color-action: #dc2626; --mv-color-action-hover: #b91c1c; --mv-color-action-active: #991b1b; --mv-color-on-action: #ffffff;
+  --mv-color-primary-soft: #fde4e4; --mv-color-primary-soft-border: #f8c4c4; --mv-color-primary-soft-text: #b91c1c;
+  --mv-color-focus-ring: rgba(220, 38, 38, 0.35);
+  --mv-on-brand: #ffffff; --mv-on-brand-text: #991b1b; --mv-on-brand-hover: #fdecec; /* used on the red gradient */
+
+  --mv-color-success: #056b40; --mv-color-warning: #8a4b08; --mv-color-danger: #b42318; --mv-color-info: #175cd3;
+  --mv-color-success-soft: color-mix(in srgb, var(--mv-color-success) 10%, var(--mv-color-surface));
+  --mv-color-warning-soft: color-mix(in srgb, var(--mv-color-warning) 10%, var(--mv-color-surface));
+  --mv-color-danger-soft: color-mix(in srgb, var(--mv-color-danger) 9%, var(--mv-color-surface));
+  --mv-color-info-soft: color-mix(in srgb, var(--mv-color-info) 9%, var(--mv-color-surface));
+
+  --mv-ink: #17181c; --mv-ink-raised: #212329; --mv-ink-text: #f2f5fa; --mv-ink-muted: #d3d7df; --mv-ink-line: rgba(255, 255, 255, 0.1);
+  --mv-footer-bg: #131a26; --mv-footer-text: #c3cad6; --mv-footer-heading: #ffffff;
+  --mv-color-offwhite: #ffffff;
+  --mv-bar-bg: #ffffff; --mv-bar-line: rgba(20, 22, 26, 0.1); --mv-bar-text: #14161a; --mv-bar-muted: #3f4450; --mv-bar-hover: rgba(120, 30, 35, 0.07);
+  --mv-gradient-band: radial-gradient(34rem 14rem at 100% 0%, rgba(255, 255, 255, 0.35), transparent 70%), linear-gradient(110deg, #ffffff 0%, #fff9f9 30%, #feeded 66%, #fcd9d9 100%);
+  --mv-pastel-blue: #f3f7ff; --mv-pastel-lilac: #f7f3ff; --mv-pastel-mint: #f1faf6; --mv-pastel-peach: #fff6ed;
+
+  --mv-chart-azure: #0078d4; --mv-chart-aws: #ec7211; --mv-chart-gcp: #4285f4; --mv-chart-btp: #059669;
+  --mv-chart-line: #2563eb; --mv-chart-other: #b4bac3;
+
+  --mv-space-1: 0.25rem; --mv-space-2: 0.5rem; --mv-space-3: 0.75rem; --mv-space-4: 1rem; --mv-space-5: 1.25rem; --mv-space-6: 1.5rem;
+  --mv-space-8: 2rem; --mv-space-10: 2.5rem; --mv-space-12: 3rem; --mv-space-16: 4rem;
+  --mv-radius-xs: 0.25rem; --mv-radius-sm: 0.375rem; --mv-radius-md: 0.5rem; --mv-radius-lg: 0.75rem; --mv-radius-xl: 1rem;
+  --mv-radius-card: 1.375rem; --mv-radius-full: 999px; --mv-control-radius: 0.625rem;
+  --mv-shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05);
+  --mv-shadow-md: 0 1px 2px rgba(16, 24, 40, 0.04), 0 6px 20px -10px rgba(16, 24, 40, 0.1);
+  --mv-shadow-lg: 0 2px 8px rgba(16, 24, 40, 0.08), 0 8px 32px rgba(16, 24, 40, 0.08);
+  --mv-shadow-pop: 0 12px 40px rgba(16, 24, 40, 0.16);
+  --mv-shadow-brand: 0 4px 16px rgba(220, 38, 38, 0.28);
+
+  --mv-font-sans: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  --mv-font-heading: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  --mv-font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", monospace;
+  --mv-text-2xs: 0.6875rem; --mv-text-xs: 0.8125rem; --mv-text-sm: 0.875rem; --mv-text-md: 0.9375rem; --mv-text-base: 1rem;
+  --mv-text-lg: 1.125rem; --mv-text-xl: 1.375rem; --mv-text-2xl: 1.6875rem; --mv-text-3xl: 1.875rem;
+  --mv-weight-regular: 400; --mv-weight-medium: 500; --mv-weight-heading: 700;
+  --mv-leading-tight: 1.25; --mv-leading-normal: 1.5;
+  --mv-header-height: 4rem; --mv-content-max-width: 80rem; --mv-control-height: 2.5rem; --mv-tap-target: 44px;
+  --mv-duration-fast: 0.12s; --mv-duration-base: 0.2s; --mv-duration-slow: 0.32s; --mv-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Tailwind utilities from tokens: bg-mv-surface, text-mv-text-muted, border-mv-border, shadow-mv-lg, font-heading ... */
+@theme inline {
+  --color-mv-bg: var(--mv-color-bg);
+  --color-mv-surface: var(--mv-color-surface);
+  --color-mv-surface-2: var(--mv-color-surface-2);
+  --color-mv-surface-hover: var(--mv-color-surface-hover);
+  --color-mv-surface-pressed: var(--mv-color-surface-pressed);
+  --color-mv-border: var(--mv-color-border);
+  --color-mv-border-strong: var(--mv-color-border-strong);
+  --color-mv-border-control: var(--mv-color-border-control);
+  --color-mv-divider: var(--mv-color-divider);
+  --color-mv-text: var(--mv-color-text);
+  --color-mv-text-muted: var(--mv-color-text-muted);
+  --color-mv-text-faint: var(--mv-color-text-faint);
+  --color-mv-text-disabled: var(--mv-color-text-disabled);
+  --color-mv-action: var(--mv-color-action);
+  --color-mv-action-hover: var(--mv-color-action-hover);
+  --color-mv-action-active: var(--mv-color-action-active);
+  --color-mv-on-action: var(--mv-color-on-action);
+  --color-mv-primary-soft: var(--mv-color-primary-soft);
+  --color-mv-primary-soft-border: var(--mv-color-primary-soft-border);
+  --color-mv-primary-soft-text: var(--mv-color-primary-soft-text);
+  --color-mv-success: var(--mv-color-success);
+  --color-mv-warning: var(--mv-color-warning);
+  --color-mv-danger: var(--mv-color-danger);
+  --color-mv-info: var(--mv-color-info);
+  --color-mv-success-soft: var(--mv-color-success-soft);
+  --color-mv-warning-soft: var(--mv-color-warning-soft);
+  --color-mv-danger-soft: var(--mv-color-danger-soft);
+  --color-mv-info-soft: var(--mv-color-info-soft);
+  --color-mv-on-brand: var(--mv-on-brand);
+  --color-mv-on-brand-text: var(--mv-on-brand-text);
+  --color-mv-on-brand-hover: var(--mv-on-brand-hover);
+  --color-mv-footer-bg: var(--mv-footer-bg);
+  --color-mv-footer-text: var(--mv-footer-text);
+  --color-mv-footer-heading: var(--mv-footer-heading);
+  --color-mv-offwhite: var(--mv-color-offwhite);
+  --color-mv-bar-bg: var(--mv-bar-bg);
+  --color-mv-bar-line: var(--mv-bar-line);
+  --color-mv-bar-text: var(--mv-bar-text);
+  --color-mv-bar-muted: var(--mv-bar-muted);
+  --color-mv-bar-hover: var(--mv-bar-hover);
+  --color-mv-ink: var(--mv-ink);
+  --color-mv-ink-text: var(--mv-ink-text);
+  --color-mv-ink-muted: var(--mv-ink-muted);
+  --color-mv-chart-line: var(--mv-chart-line);
+  --color-mv-brand-50: var(--mv-brand-50);
+  --color-mv-brand-100: var(--mv-brand-100);
+  --color-mv-brand-600: var(--mv-brand-600);
+  --color-mv-brand-700: var(--mv-brand-700);
+  --color-mv-brand-800: var(--mv-brand-800);
+  --shadow-mv-sm: var(--mv-shadow-sm);
+  --shadow-mv-md: var(--mv-shadow-md);
+  --shadow-mv-lg: var(--mv-shadow-lg);
+  --shadow-mv-pop: var(--mv-shadow-pop);
+  --shadow-mv-brand: var(--mv-shadow-brand);
+  --font-sans: var(--mv-font-sans);
+  --font-heading: var(--mv-font-heading);
+  --font-mono: var(--mv-font-mono);
+  --text-xs: var(--mv-text-xs);
+  --text-xl: var(--mv-text-xl);
+  --text-2xl: var(--mv-text-2xl);
+  --radius-lg: var(--mv-radius-md);
+  --radius-xl: var(--mv-radius-lg);
+  --radius-2xl: var(--mv-radius-xl);
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+}
