@@ -41,8 +41,8 @@
   --mv-shadow-pop: 0 12px 40px rgba(16, 24, 40, 0.16);
   --mv-shadow-brand: 0 4px 16px rgba(220, 38, 38, 0.28);
 
-  --mv-font-sans: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
-  --mv-font-heading: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  --mv-font-sans: "Google Sans", "Segoe UI", Arial, sans-serif;
+  --mv-font-heading: "Poppins", "Segoe UI", Arial, sans-serif;
   --mv-font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", monospace;
   --mv-text-2xs: 0.6875rem; --mv-text-xs: 0.8125rem; --mv-text-sm: 0.875rem; --mv-text-md: 0.9375rem; --mv-text-base: 1rem;
   --mv-text-lg: 1.125rem; --mv-text-xl: 1.375rem; --mv-text-2xl: 1.6875rem; --mv-text-3xl: 1.875rem;

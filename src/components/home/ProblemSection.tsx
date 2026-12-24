@@ -8,18 +8,18 @@ export default function ProblemSection() {
     <section className="relative pb-0 pt-8 sm:pt-10">
       <Container className="max-w-6xl">
         {/* Centered Header matching reference */}
-        <div className="mx-auto mb-12 max-w-3xl text-center">
+        <div className="mx-auto mb-12 max-w-5xl text-center">
           <div className="mb-3 flex items-center justify-center gap-3">
-            <span className="h-px w-8 bg-[#dc2626]/60" aria-hidden="true" />
+            <span className="h-px w-8 bg-mv-border-strong" aria-hidden="true" />
             <span className="text-xs font-semibold text-[#dc2626]">
               The Problem We Solve
             </span>
-            <span className="h-px w-8 bg-[#dc2626]/60" aria-hidden="true" />
+            <span className="h-px w-8 bg-mv-border-strong" aria-hidden="true" />
           </div>
-          <h2 className="text-3xl font-bold leading-tight text-[#182230] sm:text-5xl">
+          <h2 className="text-3xl font-bold leading-tight text-[#182230] sm:whitespace-nowrap sm:text-[clamp(2rem,4.2vw,3rem)]">
             Where Cloud Complexity <span className="text-mv-action">Begins</span>
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-[#475467] sm:text-base">
+          <p className="mx-auto mt-3 max-w-3xl text-sm leading-relaxed text-[#475467] sm:text-base">
             Disconnected tools, fragmented data and manual tracking make operations harder to manage.
           </p>
         </div>
@@ -32,7 +32,7 @@ export default function ProblemSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.5, ease: 'easeOut', delay: idx * 0.12 }}
-              className="group rounded-3xl border border-mv-action/40 bg-white p-5 shadow-[0_18px_40px_-20px_color-mix(in_srgb,var(--mv-color-action)_22%,transparent),0_2px_8px_rgba(16,24,40,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-mv-action/70 hover:shadow-[0_26px_50px_-20px_color-mix(in_srgb,var(--mv-color-action)_30%,transparent)]"
+              className="group rounded-3xl border border-mv-border bg-white p-5 shadow-[0_18px_40px_-20px_rgba(16,24,40,0.22),0_2px_8px_rgba(16,24,40,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-mv-border-strong hover:shadow-[0_26px_50px_-20px_rgba(16,24,40,0.30)]"
             >
               {/* Visual Illustration Area */}
               <div className="relative mb-3 flex h-28 items-center justify-center overflow-hidden px-2">
@@ -60,7 +60,7 @@ export default function ProblemSection() {
                           <div className="h-1 w-7 rounded-full bg-[#e6e9ef]" />
                           <div className="h-1 w-5 rounded-full bg-[#e6e9ef]" />
                         </div>
-                        <div className="text-right text-[11px] font-bold text-[#dc2626]">$</div>
+                        <div className="text-right text-[11px] font-bold text-mv-text-muted">$</div>
                       </div>
                     ))}
                   </div>
@@ -117,13 +117,13 @@ export default function ProblemSection() {
                       className="h-12 w-12 shrink-0"
                       aria-hidden="true"
                     >
-                      <line x1="22" y1="2" x2="22" y2="6" stroke="#dc2626" strokeWidth="2" strokeLinecap="round" />
-                      <line x1="13" y1="5" x2="15.5" y2="8.5" stroke="#dc2626" strokeWidth="2" strokeLinecap="round" />
-                      <line x1="31" y1="5" x2="28.5" y2="8.5" stroke="#dc2626" strokeWidth="2" strokeLinecap="round" />
+                      <line x1="22" y1="2" x2="22" y2="6" stroke="#475467" strokeWidth="2" strokeLinecap="round" />
+                      <line x1="13" y1="5" x2="15.5" y2="8.5" stroke="#475467" strokeWidth="2" strokeLinecap="round" />
+                      <line x1="31" y1="5" x2="28.5" y2="8.5" stroke="#475467" strokeWidth="2" strokeLinecap="round" />
                       <path
                         d="M22 10L39 38H5L22 10Z"
-                        fill="#dc2626"
-                        stroke="#dc2626"
+                        fill="#475467"
+                        stroke="#475467"
                         strokeWidth="2"
                         strokeLinejoin="round"
                       />

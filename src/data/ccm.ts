@@ -27,7 +27,7 @@ export const CCM_MODULES: FeatureItem[] = [
   { icon: 'sparkles', title: 'AI Executive Summary', description: 'Convert data into decisions: what happened, why, the impact and the recommended action.' },
   { icon: 'message', title: 'AI Chat', description: 'A natural-language assistant for questions about cost, savings, resources, alerts and forecasts.' },
   { icon: 'file', title: 'Daily Cloud Health Report', description: 'Operational reporting: a daily Excel or PDF report with cost, resources, alerts and savings.' },
-  { icon: 'cloud', title: 'SAP BTP Monitoring', description: 'Monitor your BTP landscape: subaccounts, services, apps, HANA Cloud and entitlements.' },
+  { icon: 'cloud', title: 'SAP BTP Monitoring', description: 'Monitor your BTP landscape: subaccounts, services, apps, SAP HANA Cloud and entitlements.' },
 ];
 
 export const CCM_SAVINGS: FeatureItem[] = [
@@ -113,12 +113,12 @@ export const CCM_AUDIENCES: FeatureItem[] = [
 export const BTP_MONITORED: FeatureItem[] = [
   'Subaccounts',
   'Service instances and plans',
-  'Cloud Foundry applications',
-  'HANA Cloud',
-  'Destination Service',
-  'Integration Suite',
-  'Build Apps',
-  'AI Core',
+  'Cloud Foundry runtime applications',
+  'SAP HANA Cloud',
+  'SAP Destination service',
+  'SAP Integration Suite',
+  'SAP Build Apps',
+  'SAP AI Core',
   'Entitlement and consumption tracking',
   'New and deleted service detection with smart alerts',
 ].map((title) => ({ icon: 'check', title, description: '' }));

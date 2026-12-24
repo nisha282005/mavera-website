@@ -14,20 +14,19 @@ const contactSchema = z.object({
   name: z.string().trim().min(1, 'Name is required.'),
   email: z.string().trim().email('Enter a valid work email, such as name@company.com.'),
   company: z.string().trim().min(1, 'Company is required.'),
-  interest: z.enum(['Cloud Cost Monitor', 'SAP Monitoring', 'Shield', 'Pricing'], { errorMap: () => ({ message: 'Please choose a topic.' }) }),
+  interest: z.enum(['Cloud Cost Monitor', 'SAP Monitoring', 'Shield'], { errorMap: () => ({ message: 'Please choose a topic.' }) }),
   message: z.string().trim().min(5, 'Please enter a short message (at least 5 characters).'),
 });
 
 type ContactFormValues = z.infer<typeof contactSchema>;
 
-const TOPIC_MAP: Record<string, ContactFormValues['interest']> = {
-  pricing: 'Pricing',
+const TOPIC_MAP: Record<string, ContactFormValues['interest']> = {
   sap: 'SAP Monitoring',
   shield: 'Shield',
   cost: 'Cloud Cost Monitor',
 };
 
-const field = 'w-full rounded-xl border border-mv-border-strong/70 bg-white px-5 text-base text-mv-text transition focus:border-mv-action focus:outline-none focus:ring-2 focus:ring-mv-action/20 pb-1.5 pt-5';
+const field = 'w-full rounded-xl border border-mv-border-strong/70 bg-white px-5 text-base text-mv-text transition focus:border-mv-action focus:outline-none focus:ring-2 focus:ring-mv-border pb-1.5 pt-5';
 const floatLabel = 'pointer-events-none absolute left-5 origin-left text-mv-text-muted transition-all duration-150 top-[1.05rem] text-base peer-focus:top-1.5 peer-focus:text-xs peer-[:not(:placeholder-shown)]:top-1.5 peer-[:not(:placeholder-shown)]:text-xs';
 
 function WaveBackground() {
@@ -43,7 +42,7 @@ function WaveBackground() {
   );
 }
 
-const INTERESTS = ['Cloud Cost Monitor', 'SAP Monitoring', 'Shield', 'Pricing'] as const;
+const INTERESTS = ['Cloud Cost Monitor', 'SAP Monitoring', 'Shield'] as const;
 
 /** Simple custom dropdown: a white panel with soft rows and a red tick on the chosen option. */
 function TopicSelect({ value, onChange, error }: { value: string; onChange: (v: ContactFormValues['interest']) => void; error?: string }) {
@@ -73,7 +72,7 @@ function TopicSelect({ value, onChange, error }: { value: string; onChange: (v: 
       <button
         type="button" id="interest" aria-haspopup="listbox" aria-expanded={open}
         onClick={() => { setHi(Math.max(0, INTERESTS.indexOf(value as never))); setOpen((o) => !o); }}
-        className={`${field} flex h-14 cursor-pointer items-end text-left ${open ? 'border-mv-action ring-2 ring-mv-action/20' : ''}`}
+        className={`${field} flex h-14 cursor-pointer items-end text-left ${open ? 'border-mv-action ring-2 ring-mv-border' : ''}`}
       >
         <span className={`pointer-events-none absolute left-5 text-mv-text-muted transition-all duration-150 ${value ? 'top-1.5 text-xs' : 'top-[1.05rem] text-base'}`}>
           Interested In <span className="text-mv-action">*</span>
@@ -165,7 +164,7 @@ export default function ContactPage() {
 
 
   return (
-    <PageLayout title="Contact — Mavera" description="Contact the Mavera team for a demo, pricing or support with Cloud Cost Monitor, SAP Monitoring and Shield.">
+    <PageLayout title="Contact — Mavera" description="Contact the Mavera team for a demo or support with Cloud Cost Monitor, SAP Monitoring and Shield.">
       <section className="relative overflow-hidden bg-white pb-8 pt-24 sm:pb-10 sm:pt-28">
         <WaveBackground />
         <Container className="relative grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,34rem)] lg:gap-16">

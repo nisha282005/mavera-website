@@ -7,7 +7,6 @@ import HomePage from '@/pages/HomePage';
 const CloudCostMonitorPage = lazy(() => import('@/pages/CloudCostMonitorPage'));
 const SAPMonitoringPage = lazy(() => import('@/pages/SAPMonitoringPage'));
 const ShieldPage = lazy(() => import('@/pages/ShieldPage'));
-const PricingPage = lazy(() => import('@/pages/PricingPage'));
 const SecurityPage = lazy(() => import('@/pages/SecurityPage'));
 const ContactPage = lazy(() => import('@/pages/ContactPage'));
 const PrivacyPolicyPage = lazy(() => import('@/pages/PrivacyPolicyPage'));
@@ -24,7 +23,6 @@ export default function App() {
             <Route path="/cloud-cost-monitor" element={<CloudCostMonitorPage />} />
             <Route path="/sap-monitoring" element={<SAPMonitoringPage />} />
             <Route path="/shield" element={<ShieldPage />} />
-            <Route path="/pricing" element={<PricingPage />} />
             <Route path="/security" element={<SecurityPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />

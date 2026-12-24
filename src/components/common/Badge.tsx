@@ -10,7 +10,7 @@ interface BadgeProps {
 }
 
 const VARIANT_CLASSES: Record<BadgeVariant, string> = {
-  brand: 'bg-mv-primary-soft text-mv-primary-soft-text border-mv-primary-soft-border',
+  brand: 'bg-mv-primary-soft text-mv-primary-soft-text border-mv-border',
   ok: 'bg-mv-success-soft text-mv-success border-mv-success/25',
   warn: 'bg-mv-warning-soft text-mv-warning border-mv-warning/25',
   bad: 'bg-mv-danger-soft text-mv-danger border-mv-danger/25',

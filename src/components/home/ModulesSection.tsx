@@ -26,11 +26,11 @@ function CostIllustration() {
       </div>
       <div className="flex items-center gap-3">
         <svg viewBox="0 0 36 36" className="h-12 w-12 -rotate-90" aria-hidden="true">
-          <circle cx="18" cy="18" r="13" fill="none" className="stroke-mv-primary-soft" strokeWidth="5" />
+          <circle cx="18" cy="18" r="13" fill="none" className="stroke-mv-surface-2" strokeWidth="5" />
           <circle cx="18" cy="18" r="13" fill="none" stroke="var(--mv-color-action)" strokeWidth="5" strokeDasharray="52 100" strokeLinecap="round" className="mv-ring" />
         </svg>
         <div className="space-y-1.5">
-          {['bg-mv-action', 'bg-mv-warning', 'bg-mv-border-strong'].map((c) => (
+          {['bg-mv-text', 'bg-mv-warning', 'bg-mv-border-strong'].map((c) => (
             <div key={c} className="flex items-center gap-1.5">
               <span className={cn('h-1.5 w-1.5 rounded-full', c)} />
               <span className="h-1.5 w-7 rounded-full bg-mv-border" />
@@ -121,10 +121,10 @@ export default function ModulesSection() {
               >
                 <div
                   className={cn(
-                    'group flex h-full flex-col items-center rounded-3xl border border-mv-action/30 bg-mv-surface hover:border-mv-action/60 p-5 text-center transition-all duration-300 ease-out hover:-translate-y-2',
+                    'group flex h-full flex-col items-center rounded-3xl border border-mv-border bg-mv-surface hover:border-mv-border-strong p-5 text-center transition-all duration-300 ease-out hover:-translate-y-2',
                     featured
-                      ? 'shadow-[0_24px_48px_-20px_color-mix(in_srgb,var(--mv-color-action)_22%,transparent)] hover:shadow-[0_30px_56px_-20px_color-mix(in_srgb,var(--mv-color-action)_28%,transparent)]'
-                      : 'shadow-[0_18px_40px_-20px_color-mix(in_srgb,var(--mv-color-action)_14%,transparent),0_2px_8px_rgba(16,24,40,0.05)] hover:shadow-[0_28px_54px_-20px_color-mix(in_srgb,var(--mv-color-action)_35%,transparent)]'
+                      ? 'shadow-[0_24px_48px_-20px_rgba(16,24,40,0.22)] hover:shadow-[0_30px_56px_-20px_rgba(16,24,40,0.28)]'
+                      : 'shadow-[0_18px_40px_-20px_rgba(16,24,40,0.14),0_2px_8px_rgba(16,24,40,0.05)] hover:shadow-[0_28px_54px_-20px_rgba(16,24,40,0.35)]'
                   )}
                 >
                   <h3 className="text-base font-bold text-mv-text lg:whitespace-nowrap xl:text-lg">

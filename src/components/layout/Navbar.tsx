@@ -11,13 +11,13 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
   const location = useLocation();
-  const isHome = ['/', '/contact', '/pricing', '/cloud-cost-monitor', '/sap-monitoring', '/shield', '/security', '/privacy-policy', '/terms-and-conditions'].includes(location.pathname);
+  const isHome = ['/', '/contact', '/cloud-cost-monitor', '/sap-monitoring', '/shield', '/security', '/privacy-policy', '/terms-and-conditions'].includes(location.pathname);
   const [scrolled, setScrolled] = useState(false);
 
   // Always start at the top on refresh so the transparent header lines up with the hero.
   useEffect(() => {
     if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }, []);
 
   useEffect(() => {

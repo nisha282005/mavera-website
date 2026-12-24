@@ -9,7 +9,7 @@ export const PRODUCT_LINKS: NavLinkItem[] = [
   {
     label: 'SAP Monitoring',
     to: '/sap-monitoring',
-    description: 'Destinations, HANA, transports',
+    description: 'Destinations, SAP HANA, transports',
   },
   {
     label: 'Shield',
@@ -19,7 +19,6 @@ export const PRODUCT_LINKS: NavLinkItem[] = [
 ];
 
 export const MAIN_NAV_LINKS: NavLinkItem[] = [
-  { label: 'Plans & Pricing', to: '/pricing' },
   { label: 'Security', to: '/security' },
   { label: 'Contact', to: '/contact' },
 ];

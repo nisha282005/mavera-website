@@ -1,4 +1,4 @@
-import type { FeatureItem, PlanItem, StepItem } from '@/types';
+import type { FeatureItem, StepItem } from '@/types';
 
 export const COST_MONTHLY_CHART_DATA = [
   { month: 'May', spend: 42, forecast: 44 },
@@ -85,7 +85,7 @@ export const SAP_MONITORS: FeatureItem[] = [
   {
     icon: 'database',
     title: 'SAP HANA',
-    description: 'Follow the health of your HANA databases from one page, with issues surfaced for attention.',
+    description: 'Follow the health of your SAP HANA databases from one page, with issues surfaced for attention.',
   },
   {
     icon: 'arrow-right',
@@ -127,43 +127,3 @@ export const SHIELD_WORKFLOW: StepItem[] = [
   },
 ];
 
-export const PRICING_PLANS: PlanItem[] = [
-  {
-    name: 'Free',
-    tagline: 'Free plan with all cloud providers.',
-    features: [
-      'Azure, AWS, Google Cloud and SAP BTP.',
-      'All Cloud Cost Monitor and Shield features.',
-      'Limited-time trial period.',
-      'Up to 5 team members.',
-    ],
-    ctaLabel: 'Start Free',
-    ctaHref: 'https://maitsys.maverahq.com/',
-    isExternal: true,
-  },
-  {
-    name: 'Professional',
-    tagline: 'Full platform access for a single cloud provider.',
-    features: [
-      '1 cloud provider of your choice.',
-      'All Cloud Cost Monitor and Shield features.',
-      'Managed subscription period.',
-      'Up to 50 team members.',
-    ],
-    ctaLabel: 'Contact Us for a Quote',
-    ctaHref: '/contact?topic=pricing',
-    popular: true,
-  },
-  {
-    name: 'Enterprise',
-    tagline: 'All cloud providers, all features and unlimited seats.',
-    features: [
-      'Azure, AWS, Google Cloud and SAP BTP.',
-      'All Cloud Cost Monitor and Shield features.',
-      'Managed subscription period.',
-      'Unlimited team members and custom roles.',
-    ],
-    ctaLabel: 'Contact Us for a Quote',
-    ctaHref: '/contact?topic=pricing',
-  },
-];

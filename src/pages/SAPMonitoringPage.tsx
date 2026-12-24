@@ -12,8 +12,8 @@ import { BTP_MONITORED } from '@/data/ccm';
 
 type Icon = ComponentType<{ className?: string; strokeWidth?: string | number }>;
 const BTP_ICONS: Record<string, Icon> = {
-  Subaccounts: Layers, 'Service instances and plans': Boxes, 'Cloud Foundry applications': Cloud, 'HANA Cloud': Database,
-  'Destination Service': Link2, 'Integration Suite': Network, 'Build Apps': Hammer, 'AI Core': Cpu,
+  Subaccounts: Layers, 'Service instances and plans': Boxes, 'Cloud Foundry runtime applications': Cloud, 'SAP HANA Cloud': Database,
+  'SAP Destination service': Link2, 'SAP Integration Suite': Network, 'SAP Build Apps': Hammer, 'SAP AI Core': Cpu,
   'Entitlement and consumption tracking': Gauge, 'New and deleted service detection with smart alerts': BellRing,
 };
 const BTP_ITEMS = BTP_MONITORED.map((b) => ({ title: b.title, Icon: BTP_ICONS[b.title] ?? Layers }));
@@ -53,7 +53,7 @@ const WHY = [
 const STEPS: [string, string, string][] = [
   ['01', 'Sign in to your workspace', 'Open Mavera and go to SAP Monitoring.'],
   ['02', 'Connect a system', 'Add an SAP system so its health, jobs and alerts can be monitored.'],
-  ['03', 'Invite your Basis team', 'Give each person the permissions they need for destinations, HANA, transports and security notes.'],
+  ['03', 'Invite your Basis team', 'Give each person the permissions they need for destinations, SAP HANA, transports and SAP Security Notes.'],
 ];
 
 const IMG = {
@@ -172,7 +172,7 @@ export default function SAPMonitoringPage() {
                   'Use alerts and notifications to route what needs attention to the right people.',
                   'Combine with Shield to manage vulnerabilities on the same systems.',
                 ].map((t, i) => (
-                  <motion.li key={t} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.5, delay: i * 0.08 }} className={`flex items-center gap-5 py-4 ${i > 0 ? 'border-t border-mv-action/15' : ''}`}>
+                  <motion.li key={t} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.5, delay: i * 0.08 }} className={`flex items-center gap-5 py-4 ${i > 0 ? 'border-t border-mv-border' : ''}`}>
                       <span className="w-14 shrink-0 text-4xl font-bold text-mv-action/25">{String(i + 1).padStart(2, '0')}</span>
                       <span className="text-base leading-[1.65] text-mv-text sm:text-lg">{t}</span>
                     </motion.li>
@@ -181,7 +181,7 @@ export default function SAPMonitoringPage() {
             </div>
             <Reveal>
               <div className="relative mx-auto aspect-square w-full max-w-md">
-                <span aria-hidden className="absolute -inset-4 rounded-full border border-mv-action/25" />
+                <span aria-hidden className="absolute -inset-4 rounded-full border border-mv-border" />
                 <div className="h-full w-full overflow-hidden rounded-full"><Photo src={IMG.plants} alt="A person working on a laptop in a bright, plant-filled space" /></div>
                 {[
                   { label: 'Public Cloud', pos: 'left-0 top-[14%] md:left-[-4%]', d: 0 },
@@ -191,7 +191,7 @@ export default function SAPMonitoringPage() {
                   <motion.span
                     key={c.label}
                     animate={{ y: [0, -8, 0] }} transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: c.d }}
-                    className={`absolute ${c.pos} rounded-full border border-mv-action/30 bg-white px-5 py-2 text-sm font-bold text-mv-text`}
+                    className={`absolute ${c.pos} rounded-full border border-mv-border bg-white px-5 py-2 text-sm font-bold text-mv-text`}
                   >
                     {c.label}
                   </motion.span>
@@ -216,7 +216,7 @@ export default function SAPMonitoringPage() {
               className="mx-auto flex flex-wrap justify-center gap-3 px-4 md:w-max md:flex-nowrap md:gap-4 md:px-0"
             >
               {row.map(({ title, Icon }) => (
-                <div key={title} className="group flex w-[calc(50%-0.375rem)] flex-col items-center rounded-3xl border border-mv-action/25 bg-white px-4 py-5 text-center shadow-[0_14px_30px_-16px_rgba(16,24,40,0.28)] transition-all duration-300 hover:-translate-y-0.5 hover:border-mv-action hover:bg-mv-action md:w-48">
+                <div key={title} className="group flex w-[calc(50%-0.375rem)] flex-col items-center rounded-3xl border border-mv-border bg-white px-4 py-5 text-center shadow-[0_14px_30px_-16px_rgba(16,24,40,0.28)] transition-all duration-300 hover:-translate-y-0.5 hover:border-mv-border-strong hover:bg-mv-action md:w-48">
                   <span className={`grid h-12 w-12 place-items-center rounded-full transition-colors group-hover:bg-white/20 ${ri === 0 ? 'bg-[#eef4ff] text-[#175cd3]' : 'bg-[#ecf8f1] text-[#056b40]'} group-hover:text-white`}><Icon className="h-5 w-5" strokeWidth={1.75} /></span>
                   <span className="mt-3 text-sm font-semibold leading-snug text-mv-text transition-colors group-hover:text-white">{title}</span>
                 </div>
@@ -233,7 +233,7 @@ export default function SAPMonitoringPage() {
             <div className="p-7 sm:p-12">
               <Reveal><h2 className="text-[clamp(1.6rem,3vw,2.4rem)] font-bold leading-[1.2] text-mv-text">How to <span className="text-mv-action">Get Started</span></h2></Reveal>
               <div className="relative mt-8">
-              <span aria-hidden className="absolute bottom-6 left-[1.35rem] top-6 border-l-2 border-dotted border-mv-action/40" />
+              <span aria-hidden className="absolute bottom-6 left-[1.35rem] top-6 border-l-2 border-dotted border-mv-border" />
               <ol className="relative space-y-7">
                 {STEPS.map(([n, title, desc], i) => (
                   <motion.li key={n} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.5, delay: i * 0.08 }} className="relative flex items-start gap-5">

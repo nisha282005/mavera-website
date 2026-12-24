@@ -126,7 +126,7 @@ export default function ShieldPage() {
                   initial={{ opacity: 0, x: right ? 30 : -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.55 }}
                   className="relative pl-14 lg:grid lg:grid-cols-2 lg:gap-x-14 lg:pb-8 lg:pl-0"
                 >
-                  <span className={cn('absolute left-0 top-4 z-10 grid h-10 w-10 place-items-center rounded-full border-2 bg-white text-sm font-bold lg:left-1/2 lg:-translate-x-1/2', last ? 'border-mv-action bg-mv-action text-white' : 'border-mv-action/50 text-mv-action')}>{st.number}</span>
+                  <span className={cn('absolute left-0 top-4 z-10 grid h-10 w-10 place-items-center rounded-full border-2 bg-white text-sm font-bold lg:left-1/2 lg:-translate-x-1/2', last ? 'border-mv-action bg-mv-action text-white' : 'border-mv-border text-mv-action')}>{st.number}</span>
                   <div className={cn('rounded-2xl border border-mv-border bg-white p-5 shadow-[0_14px_30px_-18px_rgba(16,24,40,0.3)]', right ? 'lg:col-start-2' : 'lg:col-start-1 lg:text-right')}>
                     <h3 className="text-lg font-bold text-mv-text">{st.title}</h3>
                     <p className="mt-1.5 text-sm leading-[1.65] text-mv-text-muted sm:text-base">{st.description}</p>
@@ -166,7 +166,7 @@ export default function ShieldPage() {
         <Container className="max-w-6xl">
           <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-16">
             <Reveal>
-              <div className="rounded-[2rem] bg-white p-6 shadow-[0_30px_70px_-38px_rgba(16,24,40,0.45)] ring-1 ring-mv-action/10 sm:p-8">
+              <div className="rounded-[2rem] bg-white p-6 shadow-[0_30px_70px_-38px_rgba(16,24,40,0.45)] ring-1 ring-mv-border sm:p-8">
                 <div className="mb-3 flex items-center justify-between text-sm">
                   <span className="font-semibold text-mv-text">Exposure trend (open findings)</span>
                   <span className="rounded-full bg-[#eef4ff] px-3 py-0.5 text-xs font-semibold text-[#175cd3]">Illustrative</span>
@@ -213,7 +213,7 @@ export default function ShieldPage() {
               {AUDIENCE.map(({ icon: I, title, desc }, i) => (
                 <div key={title} className="text-center">
                   <div className="relative mx-auto h-40 w-40">
-                    <div className="h-full w-full overflow-hidden rounded-full ring-1 ring-mv-action/15"><Photo src={AUDIENCE_IMG[i]} alt={AUDIENCE_ALT[i]} /></div>
+                    <div className="h-full w-full overflow-hidden rounded-full ring-1 ring-mv-border"><Photo src={AUDIENCE_IMG[i]} alt={AUDIENCE_ALT[i]} /></div>
                     <span className="absolute bottom-1 right-1 grid h-10 w-10 place-items-center rounded-full bg-mv-action text-white"><I className="h-5 w-5" strokeWidth={1.75} /></span>
                   </div>
                   <h3 className="mt-5 text-xl font-bold text-mv-text">{title}</h3>

@@ -18,7 +18,7 @@ export const HOME_PROBLEMS: ProblemCard[] = [
     id: 'silos',
     title: 'Systems Watched in Silos',
     description:
-      'SAP health, transports and security notes live in separate tools, so issues are found by users instead of by IT.',
+      'SAP health, transports and SAP Security Notes live in separate tools, so issues are found by users instead of by IT.',
   },
   {
     id: 'vulns',
@@ -41,7 +41,7 @@ export const HOME_MODULES: ModuleSummary[] = [
     id: 'sap',
     title: 'SAP Monitoring',
     description:
-      'Keep destinations, SAP HANA, transports and security notes under continuous watch from one console.',
+      'Keep destinations, SAP HANA, transports and SAP Security Notes under continuous watch from one console.',
     to: '/sap-monitoring',
     icon: 'database',
   },
@@ -84,7 +84,7 @@ export const WHY_MAVERA_ITEMS: FeatureItem[] = [
   {
     icon: 'trending-up',
     title: 'Grows With You',
-    description: 'Start on the Free plan and move to Professional or Enterprise as your estate grows.',
+    description: 'Start with the clouds and systems you have today and add more as your estate grows.',
   },
 ];
 

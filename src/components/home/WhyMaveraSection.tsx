@@ -33,10 +33,10 @@ export default function WhyMaveraSection() {
                 transition={{ duration: 0.45, delay: (idx % 2) * 0.08 }}
                 className="group"
               >
-                <span className="block text-4xl font-bold text-mv-text/15 transition-colors duration-300 group-hover:text-mv-action">
+                <span className="block text-4xl font-bold text-mv-text/15 transition-colors duration-300 group-hover:text-mv-text">
                   {String(idx + 1).padStart(2, '0')}
                 </span>
-                <span className="mt-3 block h-0.5 w-8 rounded-full bg-mv-action/70 transition-all duration-300 group-hover:w-14" />
+                <span className="mt-3 block h-0.5 w-8 rounded-full bg-mv-border-strong transition-all duration-300 group-hover:w-14" />
                 <h3 className="mt-4 text-lg font-semibold text-mv-text">{item.title}</h3>
                 <p className="mt-2 text-sm leading-[1.75] text-mv-text-muted">{item.description}</p>
               </motion.li>

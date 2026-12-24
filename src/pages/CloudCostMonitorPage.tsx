@@ -379,9 +379,9 @@ export default function CloudCostMonitorPage() {
       {/* 6. CONNECT: sticky heading on the left, vertical rail on the right fills as you scroll */}
       <section className="bg-white py-10 sm:py-14">
         <Container className="max-w-6xl">
-          <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-20">
+          <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-20">
             <Reveal className="lg:sticky lg:top-28">
-              <h2 className="text-[clamp(1.6rem,3vw,2.5rem)] font-bold leading-[1.2] text-mv-text">
+              <h2 className="text-[clamp(1.6rem,3vw,2.5rem)] font-bold leading-[1.2] text-mv-text sm:whitespace-nowrap lg:text-[clamp(1.5rem,2.3vw,2rem)]">
                 Connect in Minutes, <span className="text-mv-action">Safely</span>
               </h2>
               <p className="mt-3 text-base leading-[1.7] text-mv-text-muted sm:text-lg">You grant read-only access. Mavera does the rest.</p>

@@ -11,11 +11,6 @@ export const HOME_FAQS: FAQItem[] = [
     answer:
       'Microsoft Azure, Amazon Web Services, Google Cloud and SAP Business Technology Platform.',
   },
-  {
-    question: 'Can I Try It Before Buying?',
-    answer:
-      'Yes. The Free plan includes all cloud providers and every feature for a trial period and up to five team members.',
-  },
 ];
 
 export const COST_FAQS: FAQItem[] = [
@@ -45,12 +40,7 @@ export const SAP_FAQS: FAQItem[] = [
   {
     question: 'Can I Limit Who Sees SAP Data?',
     answer:
-      'Yes. Permissions are granular per area, such as destinations, HANA monitoring, transports and security notes.',
-  },
-  {
-    question: 'Is SAP Monitoring Included in Every Plan?',
-    answer:
-      'Plans include access to the platform modules. Contact us to confirm availability for your landscape.',
+      'Yes. Permissions are granular per area, such as destinations, SAP HANA monitoring, transports and security notes.',
   },
 ];
 
@@ -62,21 +52,6 @@ export const SHIELD_FAQS: FAQItem[] = [
   {
     question: 'Can I See Who Did What?',
     answer: 'Yes. Shield keeps an activity log of changes made to tickets and data.',
-  },
-];
-
-export const PRICING_FAQS: FAQItem[] = [
-  {
-    question: 'Can I Change Plan Later?',
-    answer: 'Yes. Company administrators can request a change or renewal from the Subscription page.',
-  },
-  {
-    question: 'What Happens When a Plan Expires?',
-    answer: 'Access pauses until the plan is renewed or changed. Administrators are told in the app.',
-  },
-  {
-    question: 'How Is Pricing Set?',
-    answer: 'Professional and Enterprise are quoted to your needs. Contact us for details.',
   },
 ];
 

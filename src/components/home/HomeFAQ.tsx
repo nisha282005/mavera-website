@@ -32,7 +32,7 @@ export default function HomeFAQ({ items }: { items: FAQItem[] }) {
                 key={item.question}
                 initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.4, delay: i * 0.05 }}
-                className={`rounded-2xl border transition-colors duration-200 ${on ? 'border-mv-action bg-mv-primary-soft/50' : 'border-mv-border bg-white hover:border-mv-action/40'}`}
+                className={`rounded-2xl border transition-colors duration-200 ${on ? 'border-mv-border-strong bg-mv-surface-2/60' : 'border-mv-border bg-white hover:border-mv-border-strong'}`}
               >
                 <button
                   type="button"
@@ -42,7 +42,7 @@ export default function HomeFAQ({ items }: { items: FAQItem[] }) {
                   className="flex w-full cursor-pointer items-center justify-between gap-4 px-4 py-3 text-left sm:px-5 sm:py-3.5"
                 >
                   <span className="text-sm font-semibold text-mv-text sm:text-base">{item.question}</span>
-                  <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-full transition-colors duration-200 ${on ? 'bg-mv-action text-white' : 'bg-mv-primary-soft text-mv-action'}`}>
+                  <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-full transition-colors duration-200 ${on ? 'bg-mv-text text-white' : 'bg-mv-surface-2 text-mv-text'}`}>
                     <Plus className={`h-4 w-4 transition-transform duration-200 ${on ? 'rotate-45' : ''}`} />
                   </span>
                 </button>

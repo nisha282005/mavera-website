@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
-import { ShieldCheck } from 'lucide-react';
+import { Cloud, Database, ShieldCheck } from 'lucide-react';
 import Container from '@/components/common/Container';
+import DotGrid from '@/components/home/DotGrid';
 import Button from '@/components/common/Button';
 import { HOME_HERO } from '@/data/home';
 import { MAVERA_CONFIG } from '@/lib/constants';
@@ -55,157 +56,100 @@ export function SapMark({ sub }: { sub?: string } = {}) {
   );
 }
 
-function ShieldMark() {
-  return <ShieldCheck className="h-[1.7em] w-[1.7em] text-mv-action" strokeWidth={2} />;
-}
+/* --------------------------------------------------------------- headline + product window hero */
 
-/* --------------------------------------------------------------- diagram data */
-
-const W = 1672; // reference canvas width
-const H = 400;
-const CX = 837;
-const CY = 232;
-
-type Node = { label: string; x: number; y: number; mark: JSX.Element; left: boolean };
-const NODES: Node[] = [
-  { label: 'Google Cloud', x: 290, y: 36, mark: <GoogleCloudMark />, left: true },
-  { label: 'AWS', x: 300, y: 172, mark: <AwsMark />, left: true },
-  { label: 'Azure', x: 300, y: 308, mark: <AzureMark />, left: true },
-  { label: 'SAP BTP', x: 1390, y: 41, mark: <SapMark sub="BTP" />, left: false },
-  { label: 'SAP HANA', x: 1382, y: 176, mark: <SapMark sub="HANA" />, left: false },
-  { label: 'Shield', x: 1383, y: 315, mark: <ShieldMark />, left: false },
+const LINES = ['See every cost.', 'Watch every system.'];
+const TABS: [string, typeof Cloud][] = [['Cloud Cost Monitor', Cloud], ['SAP Monitoring', Database], ['Shield', ShieldCheck]];
+const SYSTEMS: [string, string, string][] = [
+  ['SAP System', 'Healthy', 'bg-mv-success'],
+  ['Destinations', 'Healthy', 'bg-mv-success'],
+  ['SAP HANA', 'Needs attention', 'bg-mv-warning'],
+  ['Cloud Accounts', 'Healthy', 'bg-mv-success'],
 ];
 
-const nodePath = (n: Node) => {
-  const sx = n.left ? n.x + 70 : n.x - 70;
-  const ex = n.left ? CX - 85 : CX + 85;
-  const mid = (sx + ex) / 2;
-  return `M ${sx} ${n.y} C ${mid} ${n.y}, ${mid} ${CY}, ${ex} ${CY + (n.y - CY) * 0.1}`;
-};
-
-// faint outer sweeps that run off the edges, as in the design
-const LEFT_WAVES = [
-  'M 40 -150 C 260 -50, 520 120, 752 215',
-  'M -20 -30 C 240 50, 520 175, 752 223',
-  'M -20 215 C 300 185, 560 218, 752 229',
-  'M -20 285 C 300 320, 560 252, 752 237',
-  'M 20 345 C 300 372, 600 292, 752 243',
-];
-const mirror = (d: string) => d.replace(/(-?\d+) (-?\d+)/g, (_m, x, y) => `${W - Number(x)} ${y}`);
-const OUTER = [...LEFT_WAVES, ...LEFT_WAVES.map(mirror)];
-
-function Chip({ label, mark }: { label: string; mark: JSX.Element }) {
+/** Illustrative product window (no real data). */
+function ProductWindow() {
   return (
-    <span className="mv-chip flex items-center justify-center" role="img" aria-label={label} title={label}>
-      {mark}
-    </span>
+    <div className="overflow-hidden rounded-t-2xl border border-black/10 bg-white text-left shadow-[0_40px_90px_-40px_rgba(16,24,40,0.45)]">
+      <div className="flex items-center gap-1.5 border-b border-mv-border bg-[#fbfcfd] px-4 py-2.5">
+        <span className="h-2.5 w-2.5 rounded-full bg-[#fda29b]" /><span className="h-2.5 w-2.5 rounded-full bg-[#fedf89]" /><span className="h-2.5 w-2.5 rounded-full bg-[#a6f4c5]" />
+        <ul className="ml-4 hidden gap-1 sm:flex">
+          {TABS.map(([t, I], i) => (
+            <li key={t} className={'inline-flex items-center gap-1.5 rounded-md px-3 py-1 text-xs font-semibold ' + (i === 0 ? 'bg-white text-mv-text ring-1 ring-black/10' : 'text-mv-text-muted')}><I className="h-3.5 w-3.5" />{t}</li>
+          ))}
+        </ul>
+        <span className="ml-auto rounded-full bg-[#eef4ff] px-2 py-0.5 text-[10px] font-semibold text-[#175cd3]">Illustrative</span>
+      </div>
+      <div className="grid gap-0 md:grid-cols-[11rem_minmax(0,1fr)_16rem]">
+        <aside className="hidden border-r border-mv-border p-4 text-xs md:block">
+          <p className="font-semibold text-mv-text-muted">Providers</p>
+          <ul className="mt-3 space-y-1.5 font-medium text-mv-text">
+            {['Azure', 'AWS', 'Google Cloud', 'SAP BTP'].map((p, i) => (
+              <li key={p} className={'rounded-md px-2.5 py-1.5 ' + (i === 0 ? 'bg-mv-surface-2' : 'text-mv-text-muted')}>{p}</li>
+            ))}
+          </ul>
+        </aside>
+        <div className="min-w-0 p-4 sm:p-5">
+          <p className="text-sm font-semibold text-mv-text">Spend Trend</p>
+          <svg viewBox="0 0 520 170" preserveAspectRatio="none" className="mt-3 h-40 w-full" aria-hidden="true">
+            <defs><linearGradient id="hw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#dc2626" stopOpacity="0.2" /><stop offset="1" stopColor="#dc2626" stopOpacity="0" /></linearGradient></defs>
+            {[40, 80, 120].map((y) => <line key={y} x1="0" x2="520" y1={y} y2={y} stroke="#e5e7eb" />)}
+            <path d="M0,130 C50,110 90,140 140,100 C190,62 230,100 280,70 C330,40 380,76 430,44 C470,22 500,32 520,18 L520,170 L0,170Z" fill="url(#hw)" />
+            <path d="M0,130 C50,110 90,140 140,100 C190,62 230,100 280,70 C330,40 380,76 430,44 C470,22 500,32 520,18" fill="none" stroke="#dc2626" strokeWidth="3" strokeLinecap="round" pathLength={1} className="mv-line-loop" />
+          </svg>
+          <div className="mt-3 grid grid-cols-3 gap-3">
+            {['Cloud Spend', 'SAP Systems', 'Open Findings'].map((t, i) => (
+              <div key={t} className="rounded-lg border border-mv-border p-3">
+                <p className="text-[11px] font-semibold text-mv-text-muted">{t}</p>
+                <span className="mt-2 block h-1.5 rounded-full bg-mv-surface-2"><span className="mv-bar-x block h-1.5 rounded-full bg-mv-text/80" style={{ width: `${[68, 82, 36][i]}%`, animationDelay: `${0.8 + i * 0.2}s` }} /></span>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="hidden border-l border-mv-border p-4 md:block">
+          <div className="rounded-xl border border-mv-border p-4">
+            <p className="text-xs font-semibold text-mv-text">Landscape Health</p>
+            <ul className="mt-3 space-y-3 text-xs font-medium text-mv-text">
+              {SYSTEMS.map(([n, st, dot]) => (
+                <li key={n} className="flex items-center gap-2"><span className={'mv-blink h-2 w-2 rounded-full ' + dot} />{n}<span className="ml-auto font-normal text-mv-text-muted">{st}</span></li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
 
 export default function HeroSection() {
   return (
-    <section className="relative overflow-hidden pb-8 pt-28 sm:pb-12 sm:pt-[88px]" style={{
-        background:
-          'radial-gradient(ellipse 28% 55% at 0% 38%, color-mix(in srgb, var(--mv-color-action) 4%, transparent), transparent), radial-gradient(ellipse 28% 55% at 100% 38%, color-mix(in srgb, var(--mv-color-action) 4%, transparent), transparent), linear-gradient(180deg, #fff 0%, color-mix(in srgb, var(--mv-color-action) 4%, #fff) 100%)',
-      }}
-    >
-      <div className="relative">
-        <Container className="relative z-10 flex max-w-[80rem] flex-col items-center text-center">
-          <motion.h1
-            initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.08 }}
-            className="max-w-[22ch] text-[clamp(1.85rem,3.1vw,3.25rem)] font-bold leading-[1.15] text-mv-text sm:max-w-none"
-          >
-            {HOME_HERO.titleStart}
-            <span className="block text-mv-action">{HOME_HERO.titleAccent}</span>
-          </motion.h1>
+    <section className="relative overflow-hidden bg-[#F7F8FA] pt-28 sm:pt-32" style={{ backgroundImage: 'radial-gradient(ellipse 60% 60% at 8% 0%, rgba(220,38,38,0.14), rgba(220,38,38,0) 70%), radial-gradient(ellipse 55% 55% at 95% 12%, rgba(220,38,38,0.09), rgba(220,38,38,0) 70%), linear-gradient(180deg, rgba(254,226,226,0.55) 0%, rgba(247,248,250,0) 55%)' }}>
+      <DotGrid />
+      <Container className="relative z-10 max-w-[80rem]">
+        <div className="grid items-end gap-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-16">
+          <h1 className="text-[clamp(2rem,3.7vw,3.7rem)] font-bold leading-[1.06] text-mv-text lg:whitespace-nowrap">
+            {LINES.map((l, i) => (
+              <motion.span key={l} initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.05 + i * 0.12 }} className="block">{l}</motion.span>
+            ))}
+            <motion.span initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.3 }} className="block">
+              Close every risk.
+            </motion.span>
+          </h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.16 }}
-            className="mt-7 max-w-[44rem] text-base leading-[1.75] text-mv-text-muted sm:text-[clamp(1rem,1.15vw,1.15rem)]"
-          >
-            {HOME_HERO.lead}
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.24 }}
-            className="mt-10 flex flex-wrap justify-center gap-5"
-          >
-            <Button variant="primary" href={MAVERA_CONFIG.APP_URL} external className="w-full max-w-[17rem] sm:w-auto sm:max-w-none">Get Started Free</Button>
-            <Button variant="secondary" to="/contact" className="w-full max-w-[17rem] sm:w-auto sm:max-w-none">Talk to Our Team</Button>
+          <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.4 }} className="pb-2">
+            <p className="max-w-md text-base leading-[1.75] text-mv-text-muted sm:text-lg">{HOME_HERO.lead}</p>
+            <div className="mt-7 flex flex-wrap gap-4">
+              <Button variant="primary" href={MAVERA_CONFIG.APP_URL} external className="w-full sm:w-auto">Get Started Free</Button>
+              <Button variant="secondary" to="/contact" className="w-full sm:w-auto">Talk to Our Team</Button>
+            </div>
           </motion.div>
-        </Container>
+        </div>
 
-        {/* full-width connected-platform diagram (tablet and up); top chips sit level with the buttons */}
-        <motion.div
-          initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.35 }}
-          className="relative mx-auto hidden w-full max-w-[1672px] [container-type:inline-size] md:block md:-mt-[4%]"
-          style={{ aspectRatio: `${W} / ${H}` }}
-          role="img"
-          aria-label="Mavera connected to Google Cloud, AWS, Azure, SAP BTP, SAP HANA and Shield"
-        >
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-[56%] h-[85%] w-[50%] -translate-x-1/2 -translate-y-1/2 rounded-full"
-            style={{ background: 'radial-gradient(closest-side, color-mix(in srgb, var(--mv-color-action) 7%, transparent), transparent)' }}
-          />
-          <svg className="absolute inset-0 h-full w-full overflow-visible" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true">
-            <defs>
-              <linearGradient id="hero-l" gradientUnits="userSpaceOnUse" x1="0" x2="760" y1="0" y2="0">
-                <stop offset="0" stopColor="var(--mv-color-action)" stopOpacity="0.05" />
-                <stop offset="1" stopColor="var(--mv-color-action)" stopOpacity="0.35" />
-              </linearGradient>
-              <linearGradient id="hero-r" gradientUnits="userSpaceOnUse" x1="1672" x2="912" y1="0" y2="0">
-                <stop offset="0" stopColor="var(--mv-color-action)" stopOpacity="0.05" />
-                <stop offset="1" stopColor="var(--mv-color-action)" stopOpacity="0.35" />
-              </linearGradient>
-            </defs>
-            {OUTER.map((d, i) => (
-              <motion.path
-                key={d} d={d} fill="none" stroke={i < 5 ? 'url(#hero-l)' : 'url(#hero-r)'} strokeWidth="1" vectorEffect="non-scaling-stroke" opacity="0.4"
-                initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.4, delay: 0.4 + (i % 5) * 0.08, ease: 'easeOut' }}
-              />
-            ))}
-            {NODES.map((n, i) => (
-              <motion.path
-                key={n.label} d={nodePath(n)} fill="none" stroke={n.left ? 'url(#hero-l)' : 'url(#hero-r)'} strokeWidth="1.2" vectorEffect="non-scaling-stroke"
-                initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1, delay: 0.5 + i * 0.1, ease: 'easeOut' }}
-              />
-            ))}
-          </svg>
-
-          {NODES.map((n, i) => (
-            <motion.div
-              key={n.label}
-              initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.4 + i * 0.08 }}
-              className="absolute -translate-x-1/2 -translate-y-1/2 text-[max(13px,1.65cqw)]"
-              style={{ left: `${(n.x / W) * 100}%`, top: `${(n.y / H) * 100}%` }}
-            >
-              <Chip label={n.label} mark={n.mark} />
-            </motion.div>
-          ))}
-
-          <div
-            className="absolute grid -translate-x-1/2 -translate-y-1/2 place-items-center rounded-[22%] bg-mv-surface"
-            style={{
-              left: `${(CX / W) * 100}%`, top: `${(CY / H) * 100}%`, width: '9.6%', aspectRatio: '1',
-              boxShadow: '0 24px 50px -24px color-mix(in srgb, var(--mv-color-action) 28%, transparent)',
-            }}
-          >
-            <img src="/mavera-mark.png" alt="Mavera" width={360} height={320} decoding="async" className="h-[74%] w-[74%] object-contain" />
-          </div>
+        <motion.div initial={{ opacity: 0, y: 70 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.5, ease: 'easeOut' }} className="mt-12 sm:mt-16">
+          <ProductWindow />
         </motion.div>
-
-        {/* phone: simple connected list */}
-        <Container className="mt-8 flex flex-col items-center gap-4 md:hidden">
-          <div className="grid h-20 w-20 place-items-center rounded-3xl bg-mv-surface shadow-[0_18px_44px_-14px_color-mix(in_srgb,var(--mv-color-action)_45%,transparent)]">
-            <img src="/mavera-mark.png" alt="Mavera" width={360} height={320} className="h-12 w-12 object-contain" />
-          </div>
-          <div className="flex flex-wrap items-center justify-center gap-6 text-base">
-            {NODES.map((n) => <Chip key={n.label} label={n.label} mark={n.mark} />)}
-          </div>
-        </Container>
-
-      </div>
+      </Container>
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-44 bg-gradient-to-b from-white/0 via-white/70 to-white" />
     </section>
   );
 }

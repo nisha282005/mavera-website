@@ -1,6 +1,6 @@
 import { motion, useReducedMotion, type Variants } from 'framer-motion';
 
-const LINE = 'w-[1.5px] origin-top bg-gradient-to-b from-mv-action/50 to-mv-action/20';
+const LINE = 'w-[1.5px] origin-top bg-gradient-to-b from-mv-border-strong to-mv-border';
 const EASE = [0.4, 0, 0.2, 1] as const;
 
 // Column centres as a share of the grid width (3 columns, 24px gaps)
@@ -35,7 +35,7 @@ const dotV: Variants = {
 
 function Pill() {
   return (
-    <div className="relative z-10 flex items-center rounded-full border border-mv-action/25 bg-mv-surface px-6 py-2.5 shadow-[0_12px_32px_-12px_color-mix(in_srgb,var(--mv-color-action)_32%,transparent)] sm:px-8 sm:py-3">
+    <div className="relative z-10 flex items-center rounded-full border border-mv-border bg-mv-surface px-6 py-2.5 shadow-[0_12px_32px_-12px_rgba(16,24,40,0.32)] sm:px-8 sm:py-3">
       <span className="text-center">
         <span className="block text-sm font-bold text-mv-text sm:text-base">One Connected Platform.</span>
         <span className="block text-xs font-medium text-mv-text-muted sm:text-sm">Total Operational Clarity.</span>
@@ -88,7 +88,7 @@ export default function MaveraConnector() {
             {PROBLEM_X.map((x) => (
               <motion.span
                 key={x} variants={dotV}
-                className="absolute top-0 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-mv-action/60"
+                className="absolute top-0 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-mv-text/50"
                 style={{ left: `${x}%` }}
               />
             ))}

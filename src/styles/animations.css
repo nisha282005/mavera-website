@@ -79,11 +79,25 @@
 .mv-btn-grad { background-image: linear-gradient(135deg, #ef4444 0%, #e53535 45%, #dc2626 100%); box-shadow: none; }
 .mv-btn-grad:hover { filter: brightness(1.06); box-shadow: none; }
 
+@keyframes mv-ripple { 0% { transform: scale(0.7); opacity: 0.55; } 100% { transform: scale(3.4); opacity: 0; } }
+@keyframes mv-bar-loop { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.55); } }
+@keyframes mv-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+.mv-ripple { animation: mv-ripple 4.8s ease-out infinite; }
+.mv-bar-loop { transform-origin: bottom; animation: mv-bar-loop 3.2s ease-in-out infinite; }
+.mv-blink { animation: mv-blink 2.4s ease-in-out infinite; }
+@keyframes mv-line-loop { 0% { stroke-dashoffset: 1; } 55%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -1; } }
+@keyframes mv-dash-flow { to { stroke-dashoffset: -22; } }
+@keyframes mv-glow { 0%, 100% { opacity: 0.7; } 50% { opacity: 1; } }
+.mv-line-loop { stroke-dasharray: 1; animation: mv-line-loop 4.5s ease-in-out infinite; }
+.mv-dash-flow { animation: mv-dash-flow 1.2s linear infinite; }
+.mv-glow { animation: mv-glow 4s ease-in-out infinite; }
+@keyframes mv-bob { 0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); } 50% { transform: translateY(-10px) rotate(var(--r, 0deg)); } }
+.mv-bob { animation: mv-bob 8s ease-in-out infinite; }
 .mv-chip { transition: transform .25s ease, box-shadow .25s ease; }
 .mv-chip:hover { transform: translateY(-2px); }
 
 @media (prefers-reduced-motion: reduce) {
-  .mv-float, .mv-float-slow, .mv-orbit, .mv-orbit-rev, .mv-marquee-track, .mv-blob, .mv-grow { animation: none !important; }
+  .mv-float, .mv-float-slow, .mv-orbit, .mv-orbit-rev, .mv-marquee-track, .mv-blob, .mv-grow, .mv-ripple, .mv-bar-loop, .mv-blink, .mv-line-loop, .mv-dash-flow, .mv-glow, .mv-bob { animation: none !important; }
 }
 
 @keyframes mv-ring { from { stroke-dasharray: 0 100; } to { stroke-dasharray: 52 100; } }
@@ -91,3 +105,6 @@
 .mv-ring { animation: mv-ring 1.2s ease-out both; }
 .mv-bar-x { transform-origin: left; animation: mv-bar-x .8s ease-out both; }
 @media (prefers-reduced-motion: reduce) { .mv-ring, .mv-bar-x { animation: none !important; } }
+
+/* marker highlight behind a headline phrase */
+.mv-mark { background-image: linear-gradient(transparent 58%, #f5a3a3 58%, #f5a3a3 94%, transparent 94%); padding: 0 .12em; margin-left: -.12em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }

@@ -37,7 +37,7 @@ export default function GettingStartedSection() {
                     className="absolute left-[calc(50%+3.75rem)] right-[calc(-50%+3.75rem)] top-[2.25rem] hidden border-t-2 border-dashed border-mv-border-strong/60 lg:block"
                   />
                 )}
-                <span className="grid h-[4.5rem] w-[4.5rem] place-items-center rounded-3xl bg-mv-primary-soft text-mv-action sm:h-20 sm:w-20">
+                <span className="grid h-[4.5rem] w-[4.5rem] place-items-center rounded-3xl bg-mv-surface-2 text-mv-text sm:h-20 sm:w-20">
                   <Icon className="h-8 w-8 sm:h-9 sm:w-9" strokeWidth={1.75} />
                 </span>
                 <h3 className="mt-5 text-base font-bold text-mv-text sm:text-lg">{step.title}</h3>

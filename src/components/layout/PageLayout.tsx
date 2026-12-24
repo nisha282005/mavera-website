@@ -23,7 +23,7 @@ export default function PageLayout({ title, description, children }: PageLayoutP
       }
       meta.content = description;
     }
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }, [title, description, pathname]);
 
   return (

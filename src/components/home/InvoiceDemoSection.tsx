@@ -42,20 +42,20 @@ function ConceptImage() {
             {[72, 54, 38].map((w) => (
               <div key={w} className="flex items-center gap-3">
                 <span className="h-2 w-16 rounded-full bg-mv-border-strong/50" />
-                <span className="h-2 rounded-full bg-mv-action/25" style={{ width: `${w}%` }} />
+                <span className="h-2 rounded-full bg-mv-border-strong" style={{ width: `${w}%` }} />
               </div>
             ))}
           </div>
-          <div className="flex items-center justify-between rounded-2xl bg-mv-primary-soft px-4 py-3">
+          <div className="flex items-center justify-between rounded-2xl bg-mv-surface-2 px-4 py-3">
             <span className="font-semibold text-mv-text">Maitsys CSP savings</span>
-            <span className="rounded-full bg-mv-surface px-3 py-1 font-semibold text-mv-action">Preview</span>
+            <span className="rounded-full bg-mv-surface px-3 py-1 font-semibold text-mv-text">Preview</span>
           </div>
         </div>
       </div>
 
       {/* uploaded invoice sheet */}
       <div className="absolute -bottom-0 right-0 flex w-44 items-center gap-3 rounded-2xl bg-mv-surface p-3.5 shadow-[0_20px_40px_-18px_rgba(16,24,40,0.4)] sm:w-52">
-        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-mv-primary-soft text-mv-action">
+        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-mv-surface-2 text-mv-text">
           <FileText className="h-5 w-5" />
         </span>
         <span className="flex min-w-0 flex-1 flex-col gap-1.5">
@@ -71,7 +71,7 @@ export default function InvoiceDemoSection() {
   return (
     <section className="bg-white py-6 sm:py-8">
       <Container>
-        <div className="grid items-center gap-6 rounded-3xl border border-mv-action/40 bg-white p-4 shadow-[0_20px_50px_-34px_rgba(16,24,40,0.25)] transition-all duration-300 hover:scale-[1.015] hover:border-mv-action hover:shadow-[inset_0_0_0_1px_var(--mv-color-action),0_20px_50px_-34px_rgba(16,24,40,0.25)] sm:p-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-12 lg:px-10 lg:py-6">
+        <div className="grid items-center gap-6 rounded-3xl border border-mv-border bg-white p-4 shadow-[0_20px_50px_-34px_rgba(16,24,40,0.25)] transition-all duration-300 hover:scale-[1.015] hover:border-mv-border-strong hover:shadow-[inset_0_0_0_1px_var(--mv-color-action),0_20px_50px_-34px_rgba(16,24,40,0.25)] sm:p-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-12 lg:px-10 lg:py-6">
           <motion.div
             initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.5 }}
@@ -95,7 +95,7 @@ export default function InvoiceDemoSection() {
             <ul className="mt-4 space-y-2.5">
               {POINTS.map((item) => (
                 <li key={item} className="flex items-start gap-2.5 text-sm leading-[1.6] text-mv-text-muted">
-                  <span className="mt-1 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-mv-action/10 text-mv-action">
+                  <span className="mt-1 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-mv-surface-2 text-mv-text">
                     <Check className="h-3 w-3" strokeWidth={3} />
                   </span>
                   {item}

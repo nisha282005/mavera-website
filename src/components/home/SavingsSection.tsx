@@ -34,7 +34,7 @@ export default function SavingsSection() {
                   viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.45, delay: i * 0.08 }}
                   className="flex items-start gap-5"
                 >
-                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-mv-primary-soft text-mv-action">
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-mv-surface-2 text-mv-text">
                     <Icon className="h-5 w-5" strokeWidth={1.75} />
                   </span>
                   <div className="min-w-0">

@@ -108,7 +108,7 @@ export default function SecurityPage() {
             {APPROACH.map(({ icon: I, title, desc }, i) => (
               <Reveal key={title} delay={i * 0.08}>
                 <div className="text-center">
-                  <span className="mx-auto grid h-14 w-14 place-items-center rounded-full border border-mv-action/30 text-mv-action">
+                  <span className="mx-auto grid h-14 w-14 place-items-center rounded-full border border-mv-border text-mv-action">
                     <I className="h-6 w-6" strokeWidth={1.5} />
                   </span>
                   <h3 className="mt-5 text-lg font-bold text-mv-text sm:text-xl">{title}</h3>
@@ -132,7 +132,7 @@ export default function SecurityPage() {
                     key={title}
                     initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.5, delay: i * 0.06 }}
-                    className="group flex flex-col items-center rounded-3xl border border-mv-action/25 bg-white p-5 text-center shadow-[0_16px_36px_-18px_rgba(16,24,40,0.3)] transition-colors duration-300 hover:border-mv-action hover:bg-mv-action"
+                    className="group flex flex-col items-center rounded-3xl border border-mv-border bg-white p-5 text-center shadow-[0_16px_36px_-18px_rgba(16,24,40,0.3)] transition-colors duration-300 hover:border-mv-border-strong hover:bg-mv-action"
                   >
                     <span className="grid h-14 w-14 place-items-center rounded-2xl bg-mv-primary-soft text-mv-action transition-colors group-hover:bg-white/20 group-hover:text-white">
                       <I className="h-6 w-6" strokeWidth={1.75} />
